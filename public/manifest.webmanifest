@@ -1,0 +1,16 @@
+{
+  "name": "AnimePulse — 3D Anime Discovery, Ratings, News & Genre Scheduler",
+  "short_name": "AnimePulse",
+  "description": "Free, zero-sign-in 3D anime intelligence hub with IMDb ratings, episode-wise rankings, viewership boom peaks, underrated gems, live anime news, and direct streaming links.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07050a",
+  "theme_color": "#f97316",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
