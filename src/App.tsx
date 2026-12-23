@@ -79,6 +79,7 @@ export function App() {
   const [discoveredPool, setDiscoveredPool] = useState<AnimeRecord[]>([]);
   const [vaultPreset, setVaultPreset] = useState<{
     underrated?: boolean;
+    favorites?: boolean;
     genre?: string;
     platform?: string;
     query?: string;
@@ -286,6 +287,7 @@ export function App() {
 
   const handleNavigateVault = (preset?: {
     underrated?: boolean;
+    favorites?: boolean;
     genre?: string;
     platform?: string;
     query?: string;
@@ -331,9 +333,11 @@ export function App() {
         onChangeTab={handleChangeTab}
         scheduleCount={schedule.length}
         compareCount={compareIds.length}
+        favoriteCount={favoriteIds.length}
         quality={quality}
         onChangeQuality={setQuality}
         onOpenCommandPalette={() => setPaletteOpen(true)}
+        onOpenFavorites={() => handleNavigateVault({ favorites: true })}
         autopilotSyncing={autopilotSyncing}
         lastSyncLabel={lastSyncLabel}
         onManualSync={() => void triggerAutopilot(true)}

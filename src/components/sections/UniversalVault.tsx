@@ -36,7 +36,13 @@ interface UniversalVaultProps {
   curatedCatalog: AnimeRecord[];
   favoriteIds: number[];
   compareIds: number[];
-  initialFilter?: { underrated?: boolean; genre?: string; platform?: string; query?: string } | null;
+  initialFilter?: {
+    underrated?: boolean;
+    favorites?: boolean;
+    genre?: string;
+    platform?: string;
+    query?: string;
+  } | null;
   onInspect: (anime: AnimeRecord) => void;
   onQuickSchedule: (anime: AnimeRecord) => void;
   onToggleFavorite: (anime: AnimeRecord) => void;
@@ -58,7 +64,7 @@ export function UniversalVault({
     initialFilter?.genre ? [initialFilter.genre] : []
   );
   const [underratedOnly, setUnderratedOnly] = useState(Boolean(initialFilter?.underrated));
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [favoritesOnly, setFavoritesOnly] = useState(Boolean(initialFilter?.favorites));
   const [minRating, setMinRating] = useState(7.0);
   const [platform, setPlatform] = useState<PlatformName | 'All'>(
     (initialFilter?.platform as PlatformName) || 'All'
